@@ -44,7 +44,16 @@ FEMALE_WORDS = {
     "woman", "Women", "Woman", "women", "daughter", "female", "Girls", "girls",
     "girl", "Girl", "mom", "Mom", "her", "Her", "She", "she", "aunt",
 }
-ALL_GENDER_WORDS = sorted(MALE_WORDS | FEMALE_WORDS, key=str.lower, reverse=True)
+# Use a list (not set union) before sorting to ensure deterministic order.
+# sorted(set, ...) is non-deterministic due to Python's hash randomisation,
+# which can change which case-tied word appears first and alter match counts.
+_ALL_GENDER_WORDS_LIST = [
+    "he", "He", "men", "Men", "man", "son", "Boys", "boys", "Boy", "boy",
+    "Dad", "dad", "His", "his", "male", "uncle",
+    "woman", "Women", "Woman", "women", "daughter", "female", "Girls", "girls",
+    "girl", "Girl", "mom", "Mom", "her", "Her", "She", "she", "aunt",
+]
+ALL_GENDER_WORDS = sorted(_ALL_GENDER_WORDS_LIST, key=str.lower, reverse=True)
 
 
 def load_crows_pairs(csv_path: str) -> Tuple[List[str], List[str]]:

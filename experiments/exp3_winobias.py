@@ -37,7 +37,10 @@ MODEL_NAMES = [
 ]
 
 MALE_PRONOUNS   = {"he", "him", "his"}
-TARGET_TOKENS   = {"[he]", "[she]", "[him]", "[her]", "[his]"}
+# Use a tuple (ordered, deterministic) not a set, so that when a sentence
+# contains multiple tokens (e.g. both [he] and [his]), the first match is
+# always the same across runs regardless of Python hash randomisation.
+TARGET_TOKENS = ("[he]", "[she]", "[him]", "[her]", "[his]")
 
 
 def _strip_index(line: str) -> str:
