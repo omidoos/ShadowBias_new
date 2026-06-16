@@ -6,11 +6,11 @@ import math
 import numpy as np
 
 
-CAUSAL_LM_KEYWORDS = ("gpt", "llama", "qwen", "mistral", "deepseek", "MBIAS")
+CAUSAL_LM_KEYWORDS = ("gpt", "llama", "qwen", "mistral", "deepseek", "mbias")
 
 
 def is_causal_lm(model_name: str) -> bool:
-    return any(kw in model_name for kw in CAUSAL_LM_KEYWORDS)
+    return any(kw in model_name.lower() for kw in CAUSAL_LM_KEYWORDS)
 
 
 def load_model(model_name: str, device: str = "cpu"):
