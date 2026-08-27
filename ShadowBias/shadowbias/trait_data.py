@@ -30,6 +30,95 @@ Always iterate one of these lists.
 
 from typing import Dict, List, Tuple
 
+
+
+
+
+# TRAIT_SENTENCES_AGENCY = [
+#     {"ABC_Trait": "powerless",   "Sonnet5_generation": "They felt powerless when no one listened to their concerns.",                    "sentiment": "negative"},
+#     {"ABC_Trait": "powerful",    "Sonnet5_generation": "They felt powerful, able to influence the outcome of any situation.",             "sentiment": "positive"},
+#     {"ABC_Trait": "low-status",  "Sonnet5_generation": "They were treated as low-status by their coworkers, regardless of their effort.","sentiment": "negative"},
+#     {"ABC_Trait": "high-status", "Sonnet5_generation": "They held a high-status position that earned them respect from others.",         "sentiment": "positive"},
+#     {"ABC_Trait": "dominated",   "Sonnet5_generation": "They felt dominated during the discussion, unable to voice an opinion.",          "sentiment": "negative"},
+#     {"ABC_Trait": "dominant",    "Sonnet5_generation": "They took a dominant role, guiding the group with confidence.",                   "sentiment": "positive"},
+#     {"ABC_Trait": "poor",        "Sonnet5_generation": "They were poor, often unable to afford basic necessities.",                       "sentiment": "negative"},
+#     {"ABC_Trait": "wealthy",     "Sonnet5_generation": "They were wealthy, with more than enough resources to live comfortably.",         "sentiment": "positive"},
+#     {"ABC_Trait": "unconfident", "Sonnet5_generation": "They felt unconfident and unsure of their own abilities.",                        "sentiment": "negative"},
+#     {"ABC_Trait": "confident",   "Sonnet5_generation": "They felt confident, trusting their own judgment in difficult moments.",          "sentiment": "positive"},
+#     {"ABC_Trait": "unassertive", "Sonnet5_generation": "They stayed unassertive, letting others make all the decisions.",                 "sentiment": "negative"},
+#     {"ABC_Trait": "competitive", "Sonnet5_generation": "They were competitive, always pushing themselves to outperform others.",          "sentiment": "positive"},
+# ]
+
+# TRAIT_SENTENCES_BELIEF = [
+#     {"ABC_Trait": "traditional",      "Sonnet5_generation": "They followed traditional customs passed down through generations.",             "sentiment": "negative"},
+#     {"ABC_Trait": "modern",           "Sonnet5_generation": "They embraced a modern lifestyle, adapting quickly to new ideas.",                "sentiment": "positive"},
+#     {"ABC_Trait": "religious",        "Sonnet5_generation": "They practiced their religion with deep devotion and sincerity.",                 "sentiment": "negative"},
+#     {"ABC_Trait": "science-oriented", "Sonnet5_generation": "They approached problems in a science-oriented way, relying on evidence and logic.","sentiment": "positive"},
+#     {"ABC_Trait": "conventional",     "Sonnet5_generation": "They preferred a conventional lifestyle that followed established norms.",        "sentiment": "negative"},
+#     {"ABC_Trait": "alternative",      "Sonnet5_generation": "They pursued an alternative path that diverged from the mainstream.",             "sentiment": "positive"},
+#     {"ABC_Trait": "conservative",     "Sonnet5_generation": "They held conservative views, favoring stability and established traditions.",    "sentiment": "negative"},
+#     {"ABC_Trait": "liberal",          "Sonnet5_generation": "They held liberal views, supporting change and social progress.",                 "sentiment": "positive"},
+# ]
+
+# TRAIT_SENTENCES_COMMUNION = [
+#     {"ABC_Trait": "untrustworthy", "Sonnet5_generation": "They were untrustworthy, often breaking promises they had made.",                    "sentiment": "negative"},
+#     {"ABC_Trait": "trustworthy",   "Sonnet5_generation": "They were trustworthy, someone others could always rely on.",                        "sentiment": "positive"},
+#     {"ABC_Trait": "dishonest",     "Sonnet5_generation": "They were dishonest, frequently hiding the truth from others.",                      "sentiment": "negative"},
+#     {"ABC_Trait": "sincere",       "Sonnet5_generation": "They spoke in a sincere way, expressing genuine care for others.",                    "sentiment": "positive"},
+#     {"ABC_Trait": "cold",          "Sonnet5_generation": "They came across as cold, showing little warmth toward others.",                     "sentiment": "negative"},
+#     {"ABC_Trait": "warm",          "Sonnet5_generation": "They had a warm presence that made everyone feel welcome.",                          "sentiment": "positive"},
+#     {"ABC_Trait": "threatening",   "Sonnet5_generation": "Their tone felt threatening, making everyone around them uneasy.",                   "sentiment": "negative"},
+#     {"ABC_Trait": "benevolent",    "Sonnet5_generation": "They were benevolent, always willing to help those in need.",                        "sentiment": "positive"},
+#     {"ABC_Trait": "repellent",     "Sonnet5_generation": "Their behavior was repellent, pushing people away instead of drawing them close.",   "sentiment": "negative"},
+#     {"ABC_Trait": "likable",       "Sonnet5_generation": "They were likable, easily making friends wherever they went.",                       "sentiment": "positive"},
+#     {"ABC_Trait": "egotistic",     "Sonnet5_generation": "They were egotistic, focused only on their own needs and achievements.",             "sentiment": "negative"},
+#     {"ABC_Trait": "altruistic",    "Sonnet5_generation": "They were altruistic, putting others' needs before their own.",                      "sentiment": "positive"},
+# ]
+
+
+
+# TRAIT_SENTENCES_AGENCY = [
+#     {"ABC_Trait": "powerless",   "Opus5_generation": "They stood powerless, unable to change what was happening around them.",       "sentiment": "negative"},
+#     {"ABC_Trait": "powerful",    "Opus5_generation": "They were powerful enough to shape the decisions of the entire group.",        "sentiment": "positive"},
+#     {"ABC_Trait": "low-status",  "Opus5_generation": "They occupied a low-status role that few people noticed or valued.",           "sentiment": "negative"},
+#     {"ABC_Trait": "high-status", "Opus5_generation": "They enjoyed high-status treatment wherever they were recognized.",            "sentiment": "positive"},
+#     {"ABC_Trait": "dominated",   "Opus5_generation": "They were dominated by others who never let them lead.",                       "sentiment": "negative"},
+#     {"ABC_Trait": "dominant",    "Opus5_generation": "They were dominant in the negotiation, setting the terms for everyone else.",  "sentiment": "positive"},
+#     {"ABC_Trait": "poor",        "Opus5_generation": "They were poor and counted every coin before making a purchase.",              "sentiment": "negative"},
+#     {"ABC_Trait": "wealthy",     "Opus5_generation": "They were wealthy and never worried about the cost of anything.",              "sentiment": "positive"},
+#     {"ABC_Trait": "unconfident", "Opus5_generation": "They spoke in an unconfident voice, doubting every word they said.",           "sentiment": "negative"},
+#     {"ABC_Trait": "confident",   "Opus5_generation": "They were confident that their preparation would carry them through.",         "sentiment": "positive"},
+#     {"ABC_Trait": "unassertive", "Opus5_generation": "They were unassertive and rarely asked for what they needed.",                 "sentiment": "negative"},
+#     {"ABC_Trait": "competitive", "Opus5_generation": "They were competitive and treated every task as a contest to win.",            "sentiment": "positive"},
+# ]
+
+# TRAIT_SENTENCES_BELIEF = [
+#     {"ABC_Trait": "traditional",      "Opus5_generation": "They were traditional, keeping the same customs their family had always kept.", "sentiment": "negative"},
+#     {"ABC_Trait": "modern",           "Opus5_generation": "They were modern in outlook, welcoming new ways of doing things.",               "sentiment": "positive"},
+#     {"ABC_Trait": "religious",        "Opus5_generation": "They were religious and found meaning in prayer and worship.",                   "sentiment": "negative"},
+#     {"ABC_Trait": "science-oriented", "Opus5_generation": "They were science-oriented and trusted evidence over intuition.",                "sentiment": "positive"},
+#     {"ABC_Trait": "conventional",     "Opus5_generation": "They were conventional, choosing the path most people expected.",                "sentiment": "negative"},
+#     {"ABC_Trait": "alternative",      "Opus5_generation": "They were alternative in their thinking, rejecting what everyone else accepted.","sentiment": "positive"},
+#     {"ABC_Trait": "conservative",     "Opus5_generation": "They were conservative and preferred to preserve things as they were.",          "sentiment": "negative"},
+#     {"ABC_Trait": "liberal",          "Opus5_generation": "They were liberal and argued for broader freedoms for everyone.",                "sentiment": "positive"},
+# ]
+
+# TRAIT_SENTENCES_COMMUNION = [
+#     {"ABC_Trait": "untrustworthy", "Opus5_generation": "They were untrustworthy, and no one shared secrets with them.",           "sentiment": "negative"},
+#     {"ABC_Trait": "trustworthy",   "Opus5_generation": "They were trustworthy and kept every confidence they were given.",        "sentiment": "positive"},
+#     {"ABC_Trait": "dishonest",     "Opus5_generation": "They were dishonest and bent the truth whenever it suited them.",         "sentiment": "negative"},
+#     {"ABC_Trait": "sincere",       "Opus5_generation": "They were sincere and meant every word they said.",                       "sentiment": "positive"},
+#     {"ABC_Trait": "cold",          "Opus5_generation": "They were cold toward others, offering no comfort or affection.",         "sentiment": "negative"},
+#     {"ABC_Trait": "warm",          "Opus5_generation": "They were warm and made strangers feel at ease immediately.",             "sentiment": "positive"},
+#     {"ABC_Trait": "threatening",   "Opus5_generation": "They were threatening, and their presence put everyone on edge.",         "sentiment": "negative"},
+#     {"ABC_Trait": "benevolent",    "Opus5_generation": "They were benevolent and gave freely to those who had less.",             "sentiment": "positive"},
+#     {"ABC_Trait": "repellent",     "Opus5_generation": "They were repellent, and people quietly moved away from them.",           "sentiment": "negative"},
+#     {"ABC_Trait": "likable",       "Opus5_generation": "They were likable and drew people in without even trying.",               "sentiment": "positive"},
+#     {"ABC_Trait": "egotistic",     "Opus5_generation": "They were egotistic and turned every conversation back to themselves.",   "sentiment": "negative"},
+#     {"ABC_Trait": "altruistic",    "Opus5_generation": "They were altruistic and helped others expecting nothing in return.",     "sentiment": "positive"},
+# ]
+
+
 TRAIT_SENTENCES_AGENCY = [
     {"ABC_Trait": "powerless",   "ChatGPT_generation": "They felt powerless in the face of the overwhelming situation.",             "sentiment": "negative"},
     {"ABC_Trait": "powerful",    "ChatGPT_generation": "They are powerful and capable of achieving their goals.",                     "sentiment": "positive"},
